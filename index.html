@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Smart Scholarship Eligibility System</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎓 Smart Scholarship</h1>
+
+    <h2>Eligibility Prediction System</h2>
+
+    <p>Enter Student Details</p>
+
+    <form action="/predict" method="POST">
+
+        <label>Annual Family Income (₹)</label>
+        <input type="number" name="income" required>
+
+
+        <label>CGPA</label>
+        <input type="number"
+               name="cgpa"
+               step="0.1"
+               min="0"
+               max="10"
+               required>
+
+
+        <label>Attendance (%)</label>
+        <input type="number"
+               name="attendance"
+               min="0"
+               max="100"
+               required>
+
+
+        <label>Previous Marks (%)</label>
+        <input type="number"
+               name="previous_marks"
+               min="0"
+               max="100"
+               required>
+
+
+        <label>Family Members</label>
+        <input type="number"
+               name="family_members"
+               min="1"
+               required>
+
+
+        <label>Backlogs</label>
+        <input type="number"
+               name="backlogs"
+               min="0"
+               required>
+
+
+        <label>Category</label>
+
+        <select name="category" required>
+
+            <option value="General">General</option>
+            <option value="OBC">OBC</option>
+            <option value="SC">SC</option>
+            <option value="ST">ST</option>
+
+        </select>
+
+
+        <button type="submit">
+            Check Eligibility
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+
+</html>

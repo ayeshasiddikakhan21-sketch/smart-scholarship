@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Scholarship</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎓 Smart Scholarship Eligibility System</h1>
+
+    <p>Enter Student Details</p>
+
+    <form action="/predict" method="POST">
+        <label>Student Name</label>
+        <input type="text" name="student_name" required>
+
+        <label>Student ID</label>
+        <input type="text" name="student_id" required>
+
+        <label>Annual Family Income</label>
+        <input type="number" name="income" required>
+
+        <label>CGPA</label>
+        <input type="number" name="cgpa" step="0.1" required>
+
+        <label>Attendance (%)</label>
+        <input type="number" name="attendance" required>
+
+        <label>Previous Marks (%)</label>
+        <input type="number" name="previous_marks" required>
+
+        <label>Family Members</label>
+        <input type="number" name="family_members" required>
+
+        <label>Backlogs</label>
+        <input type="number" name="backlogs" required>
+
+        <label>Category</label>
+
+        <select name="category">
+            <option value="General">General</option>
+            <option value="OBC">OBC</option>
+            <option value="SC">SC</option>
+            <option value="ST">ST</option>
+        </select>
+
+        <button type="submit">Check Eligibility</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

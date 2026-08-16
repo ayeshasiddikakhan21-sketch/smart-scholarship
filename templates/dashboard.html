@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Scholarship Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- ================= HEADER ================= -->
+
+    <div class="dashboard-header">
+
+        <div>
+            <h1>📊 Scholarship Admin Dashboard</h1>
+
+            <p>
+                Smart Scholarship Eligibility Prediction System
+            </p>
+        </div>
+
+        <a href="/" class="back-button">
+            + New Application
+        </a>
+
+    </div>
+
+
+    <!-- ================= STATISTICS ================= -->
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+
+            <h3>Total Applications</h3>
+
+            <h2>
+                {{ applications|length }}
+            </h2>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>Eligible Students</h3>
+
+            <h2>
+                {{ applications
+                   |selectattr("result", "equalto", "Eligible")
+                   |list
+                   |length }}
+            </h2>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>Not Eligible</h3>
+
+            <h2>
+                {{ applications
+                   |selectattr("result", "equalto", "Not Eligible")
+                   |list
+                   |length }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= APPLICATION TABLE ================= -->
+
+    <div class="table-card">
+
+        <div class="table-header">
+
+            <div>
+
+                <h2>
+                    Scholarship Applications
+                </h2>
+
+                <p>
+                    All submitted student applications
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <!-- TABLE HEADER -->
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Student Name</th>
+
+                        <th>Student ID</th>
+
+                        <th>Income</th>
+
+                        <th>CGPA</th>
+
+                        <th>Attendance</th>
+
+                        <th>Previous Marks</th>
+
+                        <th>Family Members</th>
+
+                        <th>Backlogs</th>
+
+                        <th>Category</th>
+
+                        <th>Result</th>
+
+                        <th>Probability</th>
+
+                        <th>Date</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <!-- TABLE BODY -->
+
+                <tbody>
+
+                    {% for student in applications %}
+
+                    <tr>
+
+                        <!-- ID -->
+
+                        <td>
+                            {{ student["id"] }}
+                        </td>
+
+
+                        <!-- STUDENT NAME -->
+
+                        <td class="student-name">
+                            {{ student["student_name"] }}
+                        </td>
+
+
+                        <!-- STUDENT ID -->
+
+                        <td>
+                            {{ student["student_id"] }}
+                        </td>
+
+
+                        <!-- INCOME -->
+
+                        <td>
+                            ₹{{ "%.0f"|format(student["income"]) }}
+                        </td>
+
+
+                        <!-- CGPA -->
+
+                        <td>
+                            {{ student["cgpa"] }}
+                        </td>
+
+
+                        <!-- ATTENDANCE -->
+
+                        <td>
+                            {{ student["attendance"] }}%
+                        </td>
+
+
+                        <!-- PREVIOUS MARKS -->
+
+                        <td>
+                            {{ student["previous_marks"] }}%
+                        </td>
+
+
+                        <!-- FAMILY MEMBERS -->
+
+                        <td>
+                            {{ student["family_members"] }}
+                        </td>
+
+
+                        <!-- BACKLOGS -->
+
+                        <td>
+                            {{ student["backlogs"] }}
+                        </td>
+
+
+                        <!-- CATEGORY -->
+
+                        <td>
+                            {{ student["category"] }}
+                        </td>
+
+
+                        <!-- RESULT -->
+
+                        <td>
+
+                            {% if student["result"] == "Eligible" %}
+
+                                <span class="eligible">
+                                    ✓ Eligible
+                                </span>
+
+                            {% else %}
+
+                                <span class="not-eligible">
+                                    ✕ Not Eligible
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- PROBABILITY -->
+
+                        <td class="probability">
+
+                            {{ student["probability"] }}%
+
+                        </td>
+
+
+                        <!-- DATE -->
+
+                        <td>
+                            {{ student["date"] }}
+                        </td>
+
+
+                        <!-- DELETE ACTION -->
+
+                        <td class="action-cell">
+
+                            <form
+                                action="/delete/{{ student['id'] }}"
+                                method="POST"
+                                onsubmit="return confirm('Are you sure you want to delete this application?');"
+                            >
+
+                                <button
+                                    type="submit"
+                                    class="delete-btn"
+                                >
+                                    🗑 Delete
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+
+                    <!-- NO DATA -->
+
+                    {% if applications|length == 0 %}
+
+                    <tr>
+
+                        <td
+                            colspan="14"
+                            class="no-data"
+                        >
+
+                            No scholarship applications found.
+
+                        </td>
+
+                    </tr>
+
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <div class="dashboard-footer">
+
+        <a href="/">
+            ← Back to Scholarship Form
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

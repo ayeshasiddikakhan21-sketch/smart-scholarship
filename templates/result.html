@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Scholarship Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎓 Scholarship Result</h1>
+
+    {% if result == "Eligible" %}
+
+        <div class="success">
+            <h2>✅ ELIGIBLE</h2>
+
+            <p>
+                Congratulations! 🎉
+            </p>
+
+            <p>
+                The student is predicted to be eligible
+                for the scholarship.
+            </p>
+        </div>
+
+    {% else %}
+
+        <div class="danger">
+            <h2>❌ NOT ELIGIBLE</h2>
+
+            <p>
+                The student is currently predicted
+                to be not eligible.
+            </p>
+        </div>
+
+    {% endif %}
+<h3>Student Name: {{ student_name }}</h3>
+
+<h3>Student ID: {{ student_id }}</h3>
+
+<h3>Eligibility Probability: {{ probability }}%</h3>
+
+<h2>Why?</h2>
+
+<ul>
+    {% for reason in reasons %}
+        <li>✓ {{ reason }}</li>
+    {% endfor %}
+</ul>
+
+</div>
+
+</body>
+
+</html>
